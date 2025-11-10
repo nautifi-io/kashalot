@@ -1,103 +1,142 @@
 'use client';
 
 import React from 'react';
-import { Section, SectionTitle } from './Section';
-import { Card } from './Card';
+import { Section } from './Section';
+import { LockKeyhole, Waves, Zap, Shield, BarChart3, CheckCircle } from 'lucide-react';
 
 export const TechnologyStackSection: React.FC = () => {
   const technologies = [
     {
+      icon: LockKeyhole,
       title: 'Nautilus TEE Enclave',
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 3v2m6-2v2M9 19v2m6-2v2M5 9H3m2 6H3m18-6h-2m2 6h-2M7 19h10a2 2 0 002-2V7a2 2 0 00-2-2H7a2 2 0 00-2 2v10a2 2 0 002 2zM9 9h6v6H9V9z" />
-        </svg>
-      ),
+      description: 'AWS Nitro-based hardware isolation enforces buybacks, fee splits, and burns',
+      badge: 'Hardware Trust',
       points: [
-        'Based on AWS Nitro technology enforcing buybacks, 20:80 fee splits, and token burns',
-        'Hardware isolation prevents tampering from any entity, ensuring execution integrity'
+        'Zero tampering from any entity',
+        'Cryptographic attestation',
+        'Execution integrity guaranteed'
       ]
     },
     {
+      icon: Waves,
       title: 'Walrus Protocol',
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      ),
+      description: 'Stores TEE-generated forced burn proofs and K-Cert states permanently',
+      badge: 'Immutable Storage',
       points: [
-        'Stores TEE-generated "forced burn proofs" and K-Cert states permanently on-chain',
-        'Ensures destruction proofs are immutable and fully auditable by all participants'
+        'On-chain destruction proofs',
+        'Fully auditable by all',
+        'Permanent verification'
       ]
     },
     {
-      title: 'Sui Network with Move Language',
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
+      icon: Zap,
+      title: 'Sui Network + Move',
+      description: 'Object-oriented Move language for high-performance TEE validation',
+      badge: 'High Performance',
       points: [
-        'Employs object-oriented Move programming paradigm for high-performance TEE validation',
-        'Delivers cost-efficient validation and settlement, optimizing protocol scalability and security'
+        'Cost-efficient validation',
+        'Optimized scalability',
+        'Enhanced security model'
       ]
     }
   ];
 
   return (
-    <Section id="technology">
-      <SectionTitle centered>
-        Core Technology Stack:<br />
-        Immutable Trust Engine
-      </SectionTitle>
-      <p className="text-center text-gray-400 text-lg mb-16 max-w-3xl mx-auto">
-        Three layers enforce secure, transparent, and scalable token trust
-      </p>
+    <Section id="technology" className="py-16 md:py-24">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <div className="inline-block px-3 py-1 bg-kashalot-red/10 border border-kashalot-red/20 rounded-full text-xs text-kashalot-red mb-4">
+            Technology Stack
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 max-w-2xl">
+            Immutable Trust Engine
+          </h2>
+          <p className="text-sm text-gray-500 max-w-xl">
+            Three layers enforce secure, transparent, and scalable token trust
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-        {technologies.map((tech, index) => (
-          <Card key={index}>
-            <div className="w-16 h-16 text-kashalot-red mb-6">
-              {tech.icon}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {technologies.map((tech, index) => {
+            const Icon = tech.icon;
+            return (
+              <div key={index}>
+                <div className="p-6 rounded-xl border border-kashalot-border bg-kashalot-gray/30 hover:border-kashalot-red/30 hover:scale-[1.02] transition-all duration-300 h-full">
+                  <div className="flex items-start gap-3 mb-4">
+                    <Icon className="w-8 h-8 text-kashalot-red" />
+                    <span className="px-2 py-0.5 bg-kashalot-red/10 border border-kashalot-red/20 rounded text-xs text-kashalot-red">
+                      {tech.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-base font-semibold mb-2">{tech.title}</h3>
+                  <p className="text-xs text-gray-500 mb-4 leading-relaxed">{tech.description}</p>
+                  <ul className="space-y-2">
+                    {tech.points.map((point, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className="text-kashalot-red text-xs mt-0.5">•</span>
+                        <span className="text-xs text-gray-500">{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Additional Info Cards */}
+        <div className="mt-8 grid md:grid-cols-2 gap-4">
+          <div className="p-6 rounded-xl border border-kashalot-red/30 bg-kashalot-red/5 hover:border-kashalot-red/50 hover:scale-[1.02] transition-all duration-300">
+            <div className="flex items-start gap-3 mb-3">
+              <Shield className="w-6 h-6 text-kashalot-red" />
+              <span className="px-2 py-0.5 bg-kashalot-red/20 border border-kashalot-red/30 rounded text-xs text-kashalot-red">
+                Security
+              </span>
             </div>
-            <h3 className="text-2xl font-bold mb-6">{tech.title}</h3>
-            <ul className="space-y-4">
-              {tech.points.map((point, i) => (
-                <li key={i} className="flex items-start gap-3">
-                  <span className="text-kashalot-red mt-1.5">•</span>
-                  <span className="text-gray-400 text-sm">{point}</span>
-                </li>
-              ))}
-            </ul>
-          </Card>
-        ))}
-      </div>
+            <h3 className="text-sm font-semibold mb-2">Hardware-Backed Security</h3>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              TEE implementation in AWS Nitro Enclaves provides cryptographic attestation. No one—not even the protocol team—can tamper with operations.
+            </p>
+          </div>
 
-      {/* Additional Info Section */}
-      <div className="mt-16 grid grid-cols-1 md:grid-cols-2 gap-8">
-        <Card className="bg-kashalot-red/5 border-kashalot-red/20">
-          <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <svg className="w-6 h-6 text-kashalot-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
-            </svg>
-            Hardware-Backed Security
-          </h3>
-          <p className="text-gray-400">
-            Our TEE implementation runs in AWS Nitro Enclaves, providing cryptographic attestation that no one—not even the protocol team—can tamper with burn operations or fee distributions.
-          </p>
-        </Card>
+          <div className="p-6 rounded-xl border border-kashalot-red/30 bg-kashalot-red/5 hover:border-kashalot-red/50 hover:scale-[1.02] transition-all duration-300">
+            <div className="flex items-start gap-3 mb-3">
+              <BarChart3 className="w-6 h-6 text-kashalot-red" />
+              <span className="px-2 py-0.5 bg-kashalot-red/20 border border-kashalot-red/30 rounded text-xs text-kashalot-red">
+                Transparency
+              </span>
+            </div>
+            <h3 className="text-sm font-semibold mb-2">Transparent & Auditable</h3>
+            <p className="text-xs text-gray-500 leading-relaxed">
+              Every burn event and fee distribution is permanently recorded on-chain through Walrus Protocol, creating an immutable audit trail.
+            </p>
+          </div>
+        </div>
 
-        <Card className="bg-kashalot-red/5 border-kashalot-red/20">
-          <h3 className="text-xl font-bold mb-4 flex items-center gap-2">
-            <svg className="w-6 h-6 text-kashalot-red" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
-            </svg>
-            Transparent & Auditable
-          </h3>
-          <p className="text-gray-400">
-            Every burn event and fee distribution is permanently recorded on-chain through Walrus Protocol, creating an immutable audit trail that anyone can verify.
-          </p>
-        </Card>
+        {/* Tech Stack Visual */}
+        <div className="mt-8 p-6 rounded-xl border border-kashalot-border/30 bg-kashalot-dark/50">
+          <div className="flex items-center justify-between gap-4 flex-wrap">
+            <div className="text-center">
+              <LockKeyhole className="w-6 h-6 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">TEE</div>
+            </div>
+            <div className="text-kashalot-red text-xs">+</div>
+            <div className="text-center">
+              <Waves className="w-6 h-6 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">Walrus</div>
+            </div>
+            <div className="text-kashalot-red text-xs">+</div>
+            <div className="text-center">
+              <Zap className="w-6 h-6 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">Sui</div>
+            </div>
+            <div className="text-kashalot-red text-xs">=</div>
+            <div className="text-center">
+              <CheckCircle className="w-6 h-6 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">Immutable Trust</div>
+            </div>
+          </div>
+        </div>
       </div>
     </Section>
   );

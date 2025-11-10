@@ -1,56 +1,133 @@
 'use client';
 
 import React from 'react';
-import { Section, SectionTitle } from './Section';
-import { Card } from './Card';
+import { Section } from './Section';
+import { Lock, Banknote, Flame, Settings, CheckCircle, Rocket, BarChart3, Target } from 'lucide-react';
 
 export const InternalPredationSection: React.FC = () => {
   const features = [
     {
-      image: '🔥',
-      title: 'Projects never receive $KSL$ tokens directly',
-      description: 'trust and capital empowerment arise from TEE-enforced buyback and burn commitments'
+      icon: Lock,
+      title: 'No Direct Token Allocation',
+      description: 'Projects never receive $KSL$ tokens directly',
+      badge: 'Zero Dilution'
     },
     {
-      image: '💰',
-      title: 'Projects pay competitive USDC/SUI certification fees',
-      description: '20% of fees funnel into $KSL$ token repurchases and burns to guarantee deflation'
+      icon: Banknote,
+      title: 'Competitive USDC/SUI Fees',
+      description: 'Projects pay certification fees in stablecoins',
+      badge: 'Fair Pricing'
     },
     {
-      image: '📊',
-      title: 'Remaining 80% of fees sustain TEE node operations',
-      description: 'ensuring trust and platform security'
+      icon: Flame,
+      title: '20% Burn Allocation',
+      description: 'Fee portion fuels $KSL$ buyback and permanent burn',
+      badge: 'Deflationary'
     },
     {
-      image: '💎',
-      title: 'Projects gain K-Cert trust',
-      description: 'liquidity launch support from the $KSL$ community, and exemption from trading fees in $KSL$ core AMM pool'
+      icon: Settings,
+      title: '80% TEE Operations',
+      description: 'Remaining fees sustain node infrastructure and security',
+      badge: 'Sustainable'
     },
     {
-      image: '🚀',
-      title: 'This aligned framework incentivizes projects',
-      description: 'to support token scarcity and enhance $KSL$ liquidity dynamics'
+      icon: CheckCircle,
+      title: 'K-Cert Trust Badge',
+      description: 'Projects earn trust certification for transparency',
+      badge: 'Verified'
+    },
+    {
+      icon: Rocket,
+      title: 'Liquidity Launch Support',
+      description: 'Community support and zero trading fees in core pool',
+      badge: 'Boosted'
     }
   ];
 
   return (
-    <Section>
-      <SectionTitle centered>
-        Internal Predation Engine:<br />
-        Deflation Platform & Project Incentives
-      </SectionTitle>
-      <p className="text-center text-gray-400 text-lg mb-16 max-w-3xl mx-auto">
-        How cost structure drives trust, deflation, and protocol alignment
-      </p>
+    <Section className="py-16 md:py-24">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <div className="inline-block px-3 py-1 bg-kashalot-red/10 border border-kashalot-red/20 rounded-full text-xs text-kashalot-red mb-4">
+            Internal Predation
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 max-w-2xl">
+            Deflation Platform & Project Incentives
+          </h2>
+          <p className="text-sm text-gray-500 max-w-xl">
+            Cost structure drives trust, deflation, and protocol alignment
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
-        {features.map((feature, index) => (
-          <Card key={index} className="text-center">
-            <div className="text-5xl mb-4">{feature.image}</div>
-            <h3 className="font-semibold mb-3 text-base">{feature.title}</h3>
-            <p className="text-gray-400 text-sm">{feature.description}</p>
-          </Card>
-        ))}
+        {/* First row: 3 cards (first takes 2 cols) */}
+        <div className="grid lg:grid-cols-4 gap-4 mb-4">
+          {features.slice(0, 3).map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <div
+                key={index}
+                className={index === 0 ? 'lg:col-span-2' : ''}
+              >
+                <div className="p-6 rounded-xl border border-kashalot-border bg-kashalot-gray/30 hover:border-kashalot-red/30 hover:scale-[1.02] transition-all duration-300 h-full">
+                  <div className="flex items-start gap-3 mb-4">
+                    <Icon className="w-8 h-8 text-kashalot-red" />
+                    <span className="px-2 py-0.5 bg-kashalot-red/10 border border-kashalot-red/20 rounded text-xs text-kashalot-red">
+                      {feature.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{feature.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Second row: 3 cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.slice(3).map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <div key={index}>
+                <div className="p-6 rounded-xl border border-kashalot-border bg-kashalot-gray/30 hover:border-kashalot-red/30 hover:scale-[1.02] transition-all duration-300 h-full">
+                  <div className="flex items-start gap-3 mb-4">
+                    <Icon className="w-8 h-8 text-kashalot-red" />
+                    <span className="px-2 py-0.5 bg-kashalot-red/10 border border-kashalot-red/20 rounded text-xs text-kashalot-red">
+                      {feature.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{feature.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Fee Split Visualization */}
+        <div className="mt-12 grid md:grid-cols-2 gap-6">
+          <div className="p-6 rounded-xl border border-kashalot-red/30 bg-kashalot-red/5">
+            <div className="flex items-center gap-3 mb-3">
+              <BarChart3 className="w-6 h-6 text-kashalot-red" />
+              <span className="px-2 py-0.5 bg-kashalot-red/20 border border-kashalot-red/30 rounded text-xs text-kashalot-red">
+                Fee Split
+              </span>
+            </div>
+            <div className="text-3xl font-bold text-kashalot-red mb-1">20:80</div>
+            <p className="text-xs text-gray-500">Burn allocation vs operational costs</p>
+          </div>
+
+          <div className="p-6 rounded-xl border border-kashalot-border bg-kashalot-dark">
+            <div className="flex items-center gap-3 mb-3">
+              <Target className="w-6 h-6 text-kashalot-red" />
+              <span className="px-2 py-0.5 bg-kashalot-red/10 border border-kashalot-red/20 rounded text-xs text-kashalot-red">
+                Alignment
+              </span>
+            </div>
+            <div className="text-3xl font-bold text-kashalot-red mb-1">100%</div>
+            <p className="text-xs text-gray-500">Projects incentivized to support scarcity</p>
+          </div>
+        </div>
       </div>
     </Section>
   );

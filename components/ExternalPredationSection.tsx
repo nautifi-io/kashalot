@@ -1,90 +1,154 @@
 'use client';
 
 import React from 'react';
-import { Section, SectionTitle } from './Section';
-import { Card } from './Card';
+import { Section } from './Section';
+import { XCircle, Shield, Flame, Globe, CheckCircle, Briefcase, Lock, DollarSign, Building2 } from 'lucide-react';
 
 export const ExternalPredationSection: React.FC = () => {
   const features = [
     {
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-        </svg>
-      ),
-      title: 'Traditional RWA solutions face opaque asset proofs',
-      description: 'and unreliable yield reporting, undermining trust'
+      icon: XCircle,
+      title: 'Opaque Asset Proofs',
+      description: 'Traditional RWA faces unreliable yield reporting',
+      badge: 'Problem'
     },
     {
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      ),
-      title: 'KASHALOT employs TEE',
-      description: 'to enforce end-to-end transparency and immutability in RWA investments and revenue sharing'
+      icon: Shield,
+      title: 'TEE-Enforced Transparency',
+      description: 'End-to-end transparency and immutability in RWA investments',
+      badge: 'Solution'
     },
     {
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-      title: 'Protocol service fees from RWA operations',
-      description: 'follow a 20% burn and 80% operational split, mirroring internal predation'
+      icon: Flame,
+      title: '20% Burn Protocol',
+      description: 'RWA fees follow same 20:80 split as internal predation',
+      badge: 'Deflationary'
     },
     {
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
-      title: 'This second deflationary source enhances',
-      description: '$KSL$\'s value by directly linking real-world financial returns into the crypto ecosystem'
+      icon: Globe,
+      title: 'Real-World Value Link',
+      description: 'Traditional finance yields flow into crypto ecosystem',
+      badge: 'Bridging'
     },
     {
-      icon: (
-        <svg className="w-full h-full" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-        </svg>
-      ),
-      title: 'KASHALOT\'s solution tackles Web3\'s toughest challenge',
-      description: 'credible, verifiable integration of real-world asset yield'
+      icon: CheckCircle,
+      title: 'Credible Integration',
+      description: 'Tackles Web3\'s toughest challenge—verifiable RWA yield',
+      badge: 'Verified'
     }
   ];
 
   return (
-    <Section className="bg-kashalot-gray/30">
-      <SectionTitle centered>
-        External Predation Engine:<br />
-        Trusted RWA Yield Anchoring
-      </SectionTitle>
-      <p className="text-center text-gray-400 text-lg mb-16 max-w-3xl mx-auto">
-        Leveraging TEE to restore transparency, immutability, and real-world value capture in RWA investments and fee flows.
-      </p>
+    <Section className="py-16 md:py-24 bg-kashalot-gray/30">
+      <div className="max-w-6xl mx-auto">
+        <div className="mb-12">
+          <div className="inline-block px-3 py-1 bg-kashalot-red/10 border border-kashalot-red/20 rounded-full text-xs text-kashalot-red mb-4">
+            External Predation
+          </div>
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold mb-3 max-w-2xl">
+            Trusted RWA Yield Anchoring
+          </h2>
+          <p className="text-sm text-gray-500 max-w-xl">
+            TEE restores transparency and real-world value capture in RWA investments
+          </p>
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {features.slice(0, 3).map((feature, index) => (
-          <Card key={index}>
-            <div className="w-12 h-12 text-kashalot-red mb-4">
-              {feature.icon}
-            </div>
-            <h3 className="text-lg font-semibold mb-3">{feature.title}</h3>
-            <p className="text-gray-400 text-sm">{feature.description}</p>
-          </Card>
-        ))}
-      </div>
+        {/* First row: 2 cards (first takes 2 cols) */}
+        <div className="grid lg:grid-cols-3 gap-4 mb-4">
+          {features.slice(0, 2).map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <div
+                key={index}
+                className={index === 0 ? 'lg:col-span-2' : ''}
+              >
+                <div className={`
+                  p-6 rounded-xl border transition-all duration-300 hover:scale-[1.02] h-full
+                  ${feature.badge === 'Problem'
+                    ? 'border-kashalot-border/50 bg-kashalot-dark/50'
+                    : 'border-kashalot-border bg-kashalot-dark hover:border-kashalot-red/30'
+                  }
+                `}>
+                  <div className="flex items-start gap-3 mb-4">
+                    <Icon className={`w-8 h-8 ${feature.badge === 'Problem' ? 'text-gray-500' : 'text-kashalot-red'}`} />
+                    <span className={`
+                      px-2 py-0.5 border rounded text-xs
+                      ${feature.badge === 'Problem'
+                        ? 'bg-gray-500/10 border-gray-500/20 text-gray-500'
+                        : 'bg-kashalot-red/10 border-kashalot-red/20 text-kashalot-red'
+                      }
+                    `}>
+                      {feature.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{feature.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 max-w-4xl mx-auto">
-        {features.slice(3).map((feature, index) => (
-          <Card key={index}>
-            <div className="w-12 h-12 text-kashalot-red mb-4">
-              {feature.icon}
+        {/* Second row: 3 cards */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {features.slice(2).map((feature, index) => {
+            const Icon = feature.icon;
+            return (
+              <div key={index}>
+                <div className={`
+                  p-6 rounded-xl border transition-all duration-300 hover:scale-[1.02] h-full
+                  ${feature.badge === 'Problem'
+                    ? 'border-kashalot-border/50 bg-kashalot-dark/50'
+                    : 'border-kashalot-border bg-kashalot-dark hover:border-kashalot-red/30'
+                  }
+                `}>
+                  <div className="flex items-start gap-3 mb-4">
+                    <Icon className={`w-8 h-8 ${feature.badge === 'Problem' ? 'text-gray-500' : 'text-kashalot-red'}`} />
+                    <span className={`
+                      px-2 py-0.5 border rounded text-xs
+                      ${feature.badge === 'Problem'
+                        ? 'bg-gray-500/10 border-gray-500/20 text-gray-500'
+                        : 'bg-kashalot-red/10 border-kashalot-red/20 text-kashalot-red'
+                      }
+                    `}>
+                      {feature.badge}
+                    </span>
+                  </div>
+                  <h3 className="text-sm font-semibold mb-2">{feature.title}</h3>
+                  <p className="text-xs text-gray-500 leading-relaxed">{feature.description}</p>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* RWA Flow */}
+        <div className="mt-12 p-6 rounded-xl border border-kashalot-red/30 bg-kashalot-red/5">
+          <div className="flex items-center gap-3 mb-4">
+            <Briefcase className="w-6 h-6 text-kashalot-red" />
+            <span className="px-2 py-0.5 bg-kashalot-red/20 border border-kashalot-red/30 rounded text-xs text-kashalot-red">
+              RWA Flow
+            </span>
+          </div>
+          <div className="grid md:grid-cols-4 gap-6">
+            <div className="text-center">
+              <Building2 className="w-5 h-5 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">TradFi Assets</div>
             </div>
-            <h3 className="text-lg font-semibold mb-3">{feature.title}</h3>
-            <p className="text-gray-400 text-sm">{feature.description}</p>
-          </Card>
-        ))}
+            <div className="text-center">
+              <Lock className="w-5 h-5 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">TEE Secured</div>
+            </div>
+            <div className="text-center">
+              <DollarSign className="w-5 h-5 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">Yield Generated</div>
+            </div>
+            <div className="text-center">
+              <Flame className="w-5 h-5 text-gray-500 mx-auto mb-1" />
+              <div className="text-xs text-gray-500">$KSL$ Burned</div>
+            </div>
+          </div>
+        </div>
       </div>
     </Section>
   );
