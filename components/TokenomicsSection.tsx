@@ -6,7 +6,7 @@ import { TrendingUp, Vote, Gift, Flame } from 'lucide-react';
 
 export const TokenomicsSection: React.FC = () => {
   return (
-    <Section className="py-12 md:py-16 lg:py-24 px-4 sm:px-6">
+    <Section id="tokenomics" className="py-12 md:py-16 lg:py-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <div className="mb-8 md:mb-12">
           <div className="inline-block px-3 py-1 bg-kashalot-red/10 border border-kashalot-red/20 rounded-full text-xs text-kashalot-red mb-3 md:mb-4">

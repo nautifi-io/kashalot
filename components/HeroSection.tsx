@@ -1,9 +1,25 @@
 'use client';
 
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Section } from './Section';
+import Image from 'next/image';
 
 export const HeroSection: React.FC = () => {
+  const [showScroll, setShowScroll] = useState(true);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      if (window.scrollY > 100) {
+        setShowScroll(false);
+      } else {
+        setShowScroll(true);
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
   return (
     <Section fullHeight noPadding className="relative flex items-center bg-kashalot-dark overflow-hidden px-6">
       {/* 背景装饰 */}
@@ -19,10 +35,16 @@ export const HeroSection: React.FC = () => {
           <div className="lg:col-span-7 relative">
             {/* 移动端背景 Logo */}
             <div className="absolute inset-0 flex items-center justify-center lg:hidden pointer-events-none">
-              <div className="relative w-80 h-80 rotate-12 opacity-25">
-                <div className="absolute inset-0 bg-gradient-to-br from-kashalot-red/50 to-kashalot-red/30 rounded-3xl"></div>
-                <div className="absolute inset-0 flex items-center justify-center">
-                  <span className="text-[10rem] font-bold text-kashalot-red opacity-80">K</span>
+              <div className="relative w-80 h-80 rotate-12 opacity-30">
+                <div className="absolute inset-0 bg-kashalot-red rounded-3xl"></div>
+                <div className="absolute inset-0 flex items-center justify-center p-12">
+                  <Image
+                    src="/images/logo.png"
+                    alt="KASHALOT"
+                    width={320}
+                    height={320}
+                    className="w-full h-full object-contain brightness-0 invert"
+                  />
                 </div>
               </div>
             </div>
@@ -54,7 +76,7 @@ export const HeroSection: React.FC = () => {
                 </a>
                 <a
                   href="#whitepaper"
-                  className="flex-1 px-4 md:px-6 py-2.5 md:py-3 bg-transparent border border-kashalot-border hover:border-kashalot-red rounded-lg font-medium text-xs md:text-sm transition-all duration-300 text-center"
+                  className="flex-1 px-4 md:px-6 py-2.5 md:py-3 bg-transparent border-2 border-gray-600 hover:border-kashalot-red hover:bg-kashalot-red/10 rounded-lg font-medium text-xs md:text-sm transition-all duration-300 text-center"
                 >
                   Documentation
                 </a>
@@ -64,15 +86,15 @@ export const HeroSection: React.FC = () => {
               <div className="flex gap-4 sm:gap-6 flex-wrap">
                 <div>
                   <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">1M</div>
-                  <div className="text-xs text-gray-500">Supply (1/21 of BTC)</div>
+                  <div className="text-xs text-gray-400">Supply (1/21 of BTC)</div>
                 </div>
-                <div className="border-l border-kashalot-border pl-4 sm:pl-6">
+                <div className="border-l-2 border-gray-600 pl-4 sm:pl-6">
                   <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">20%</div>
-                  <div className="text-xs text-gray-500">Fee → Perpetual Burn</div>
+                  <div className="text-xs text-gray-400">Fee → Perpetual Burn</div>
                 </div>
-                <div className="border-l border-kashalot-border pl-4 sm:pl-6">
+                <div className="border-l-2 border-gray-600 pl-4 sm:pl-6">
                   <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">TEE</div>
-                  <div className="text-xs text-gray-500">Enforced Trust</div>
+                  <div className="text-xs text-gray-400">Enforced Trust</div>
                 </div>
               </div>
             </div>
@@ -81,9 +103,15 @@ export const HeroSection: React.FC = () => {
           {/* 右侧 Logo - 占5列，仅桌面端显示 */}
           <div className="hidden lg:flex lg:col-span-5 justify-center lg:justify-end">
             <div className="relative w-80 h-80 rotate-12">
-              <div className="absolute inset-0 bg-gradient-to-br from-kashalot-red/20 to-kashalot-red/10 rounded-3xl"></div>
-              <div className="absolute inset-0 flex items-center justify-center">
-                <span className="text-9xl font-bold text-kashalot-red">K</span>
+              <div className="absolute inset-0 bg-kashalot-red rounded-3xl"></div>
+              <div className="absolute inset-0 flex items-center justify-center p-12">
+                <Image
+                  src="/images/logo.png"
+                  alt="KASHALOT"
+                  width={320}
+                  height={320}
+                  className="w-full h-full object-contain brightness-0 invert"
+                />
               </div>
             </div>
           </div>
@@ -91,14 +119,16 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* 滚动提示 */}
-      <div className="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2">
-        <div className="flex flex-col items-center gap-2 text-gray-600 text-xs animate-bounce">
-          <span className="hidden sm:inline">Scroll</span>
-          <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
-          </svg>
+      {showScroll && (
+        <div className="absolute bottom-6 md:bottom-8 left-1/2 transform -translate-x-1/2 transition-opacity duration-500">
+          <div className="flex flex-col items-center gap-2 text-gray-600 text-xs animate-bounce">
+            <span className="hidden sm:inline">Scroll</span>
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+            </svg>
+          </div>
         </div>
-      </div>
+      )}
     </Section>
   );
 };

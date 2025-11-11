@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 interface HeaderProps {
   onConnectWallet?: () => void;
@@ -37,8 +38,14 @@ export const Header: React.FC<HeaderProps> = ({ onConnectWallet, walletConnected
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 bg-kashalot-red rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform rotate-12">
-              <span className="text-2xl font-bold">K</span>
+            <div className="w-10 h-10 bg-kashalot-red rounded-lg flex items-center justify-center group-hover:scale-110 transition-transform p-2">
+              <Image
+                src="/images/logo.png"
+                alt="KASHALOT"
+                width={40}
+                height={40}
+                className="w-full h-full object-contain brightness-0 invert"
+              />
             </div>
             <span className="text-xl font-bold">KASHALOT</span>
           </Link>
