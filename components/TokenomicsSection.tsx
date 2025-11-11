@@ -31,7 +31,7 @@ export const TokenomicsSection: React.FC = () => {
             </div>
             <h3 className="text-sm sm:text-base font-semibold mb-1 md:mb-2">Asset Appreciation</h3>
             <p className="text-xs text-gray-500 leading-relaxed mb-3 md:mb-4">
-              1M extreme scarcity (1/21 of Bitcoin) combined with forced 20% burn from all protocol fees creates explosive deflationary premium.
+              10M optimized supply (about 10/21 of Bitcoin) combined with forced 20% burn from all protocol fees keeps deflationary pressure intact while expanding liquidity.
             </p>
             <div className="flex items-center gap-2">
               <Flame className="w-4 h-4 text-kashalot-red" />
@@ -78,7 +78,7 @@ export const TokenomicsSection: React.FC = () => {
         <div className="grid md:grid-cols-3 gap-3 md:gap-4">
           <div className="p-4 sm:p-5 md:p-6 rounded-xl border border-kashalot-red/30 bg-kashalot-red/5">
             <div className="text-xs text-gray-500 mb-1">Total Supply</div>
-            <div className="text-2xl sm:text-3xl font-bold text-kashalot-red mb-1 md:mb-2">1,000,000</div>
+            <div className="text-2xl sm:text-3xl font-bold text-kashalot-red mb-1 md:mb-2">10,000,000</div>
             <div className="text-xs text-gray-500">Fixed Forever (Zero Net Minting)</div>
           </div>
 
@@ -90,7 +90,7 @@ export const TokenomicsSection: React.FC = () => {
 
           <div className="p-4 sm:p-5 md:p-6 rounded-xl border border-kashalot-red/30 bg-kashalot-red/5">
             <div className="text-xs text-gray-500 mb-1">Scarcity Ratio</div>
-            <div className="text-2xl sm:text-3xl font-bold text-kashalot-red mb-1 md:mb-2">1/21</div>
+            <div className="text-2xl sm:text-3xl font-bold text-kashalot-red mb-1 md:mb-2">10/21</div>
             <div className="text-xs text-gray-500">Of Bitcoin supply (21M BTC)</div>
           </div>
         </div>

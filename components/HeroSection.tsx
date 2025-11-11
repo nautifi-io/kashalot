@@ -76,7 +76,7 @@ export const HeroSection: React.FC = () => {
                 </a>
                 <a
                   href="#whitepaper"
-                  className="flex-1 px-4 md:px-6 py-2.5 md:py-3 bg-transparent border-2 border-gray-600 hover:border-kashalot-red hover:bg-kashalot-red/10 rounded-lg font-medium text-xs md:text-sm transition-all duration-300 text-center"
+                  className="flex-1 px-4 md:px-6 py-2.5 md:py-3 bg-transparent border-2 border-kashalot-red text-kashalot-red hover:bg-red-700 hover:border-red-700 hover:text-white rounded-lg font-medium text-xs md:text-sm transition-all duration-300 text-center hover:shadow-lg hover:shadow-kashalot-red/30"
                 >
                   Documentation
                 </a>
@@ -85,14 +85,14 @@ export const HeroSection: React.FC = () => {
               {/* Stats - 横向排列,紧凑设计,手机端优化 */}
               <div className="flex gap-4 sm:gap-6 flex-wrap">
                 <div>
-                  <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">1M</div>
-                  <div className="text-xs text-gray-400">Supply (1/21 of BTC)</div>
+                  <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">10M</div>
+                  <div className="text-xs text-gray-400">Optimized Total Supply</div>
                 </div>
-                <div className="border-l-2 border-gray-600 pl-4 sm:pl-6">
+                <div className="border-l-2 border-kashalot-red/40 pl-4 sm:pl-6">
                   <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">20%</div>
                   <div className="text-xs text-gray-400">Fee → Perpetual Burn</div>
                 </div>
-                <div className="border-l-2 border-gray-600 pl-4 sm:pl-6">
+                <div className="border-l-2 border-kashalot-red/40 pl-4 sm:pl-6">
                   <div className="text-lg sm:text-xl font-bold text-kashalot-red mb-0.5">TEE</div>
                   <div className="text-xs text-gray-400">Enforced Trust</div>
                 </div>

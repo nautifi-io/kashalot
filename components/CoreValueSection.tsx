@@ -21,7 +21,7 @@ export const CoreValueSection: React.FC = () => {
     {
       icon: Gem,
       title: 'Extreme Scarcity',
-      description: '1M supply cap—roughly 1/21 of Bitcoin',
+      description: '10M optimized supply—balanced liquidity and scarcity',
       badge: 'Rarity'
     },
     {
